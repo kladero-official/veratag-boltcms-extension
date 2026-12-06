@@ -1,0 +1,118 @@
+# Bolt installs exactly this routes file (see `extensions:configure`).
+veratag_admin_general:
+  path: /veratag/general
+  controller: VeraTag\Bolt\Http\AdminPageController::show
+  methods: [GET]
+  defaults: { page: general }
+veratag_admin_content:
+  path: /veratag/content
+  controller: VeraTag\Bolt\Http\AdminPageController::show
+  methods: [GET]
+  defaults: { page: disclosures }
+veratag_admin_synchronization:
+  path: /veratag/synchronization
+  controller: VeraTag\Bolt\Http\AdminPageController::show
+  methods: [GET]
+  defaults: { page: synchronization }
+veratag_admin_settings:
+  path: /veratag/settings
+  controller: VeraTag\Bolt\Http\AdminPageController::show
+  methods: [GET]
+  defaults: { page: settings }
+veratag_api_settings:
+  path: /veratag/api/settings
+  controller: VeraTag\Bolt\Http\AdminApiController::handle
+  methods: [GET, POST]
+  defaults: { action: settings }
+veratag_api_language:
+  path: /veratag/api/visitor-disclosure-language-settings
+  controller: VeraTag\Bolt\Http\AdminApiController::handle
+  methods: [PUT]
+  defaults: { action: language }
+veratag_api_host_setup:
+  path: /veratag/api/host-setup
+  controller: VeraTag\Bolt\Http\AdminApiController::handle
+  methods: [POST]
+  defaults: { action: host-setup }
+veratag_api_verification:
+  path: /veratag/api/verification-file
+  controller: VeraTag\Bolt\Http\AdminApiController::handle
+  methods: [GET, POST, DELETE]
+  defaults: { action: verification }
+veratag_api_pull_run:
+  path: /veratag/api/pull-synchronization/run
+  controller: VeraTag\Bolt\Http\AdminApiController::handle
+  methods: [POST]
+  defaults: { action: pull-run }
+veratag_api_pull_status:
+  path: /veratag/api/pull-synchronization/status
+  controller: VeraTag\Bolt\Http\AdminApiController::handle
+  methods: [GET]
+  defaults: { action: pull-status }
+veratag_api_raw:
+  path: /veratag/api/raw-disclosures
+  controller: VeraTag\Bolt\Http\AdminApiController::handle
+  methods: [GET]
+  defaults: { action: raw }
+veratag_api_content:
+  path: /veratag/api/content-overview
+  controller: VeraTag\Bolt\Http\AdminApiController::handle
+  methods: [GET]
+  defaults: { action: content }
+veratag_api_page_urls:
+  path: /veratag/api/content-overview/page-urls
+  controller: VeraTag\Bolt\Http\AdminApiController::handle
+  methods: [GET]
+  defaults: { action: page-urls }
+veratag_api_renderer_status:
+  path: /veratag/api/render-script-sync/status
+  controller: VeraTag\Bolt\Http\AdminApiController::handle
+  methods: [GET]
+  defaults: { action: renderer-status }
+veratag_api_renderer_pull:
+  path: /veratag/api/render-script-sync/pull
+  controller: VeraTag\Bolt\Http\AdminApiController::handle
+  methods: [POST]
+  defaults: { action: renderer-pull }
+veratag_api_push:
+  path: /veratag/api/push-api
+  controller: VeraTag\Bolt\Http\AdminApiController::handle
+  methods: [GET, PUT, DELETE]
+  defaults: { action: push }
+veratag_api_push_enabled:
+  path: /veratag/api/push-api/enabled
+  controller: VeraTag\Bolt\Http\AdminApiController::handle
+  methods: [PATCH]
+  defaults: { action: push-enabled }
+veratag_api_push_recent:
+  path: /veratag/api/push-api/recent
+  controller: VeraTag\Bolt\Http\AdminApiController::handle
+  methods: [GET]
+  defaults: { action: push-recent }
+veratag_api_reset:
+  path: /veratag/api/unregister-from-channel
+  controller: VeraTag\Bolt\Http\AdminApiController::handle
+  methods: [POST]
+  defaults: { action: reset }
+veratag_verify:
+  path: /.well-known/veratag-verify-{token}.txt
+  controller: VeraTag\Bolt\Http\VerificationController::serve
+  methods: [GET]
+  requirements:
+    token: '[A-Za-z0-9_-]+'
+veratag_push_receive:
+  path: /veratag/v1/push-api/receive
+  controller: VeraTag\Bolt\Http\PushController::receive
+  methods: [POST]
+veratag_renderer:
+  path: /veratag/v1/render-scripts/{filename}
+  controller: VeraTag\Bolt\Http\RenderScriptController::serve
+  methods: [GET]
+  requirements:
+    filename: '[A-Za-z0-9_.-]+'
+veratag_asset:
+  path: /veratag/assets/{filename}
+  controller: VeraTag\Bolt\Http\AssetController::serve
+  methods: [GET]
+  requirements:
+    filename: '.+'

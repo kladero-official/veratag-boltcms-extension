@@ -1,0 +1,120 @@
+parameters:
+  env(VERATAG_SECRET_KEY): ''
+  env(VERATAG_SITE_URL): ''
+  env(VERATAG_PUBLIC_ROUTES_CONFIRMED): '0'
+  env(VERATAG_CACHE_CONFIRMED): '0'
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+    bind:
+      $storageDirectory: '%kernel.project_dir%/var/veratag'
+      $projectDir: '%kernel.project_dir%'
+      $encodedKey: '%env(string:VERATAG_SECRET_KEY)%'
+      $configured: '%env(string:VERATAG_SITE_URL)%'
+      $publicRoutesConfirmed: '%env(string:VERATAG_PUBLIC_ROUTES_CONFIRMED)%'
+      $cacheConfirmed: '%env(string:VERATAG_CACHE_CONFIRMED)%'
+  VeraTag\Bolt\Backend\BackendClient:
+    autowire: true
+  VeraTag\Bolt\Backend\BackendErrorDescriber:
+    autowire: true
+  VeraTag\Bolt\Backend\CompatibilityService:
+    autowire: true
+  VeraTag\Bolt\Backend\Endpoints:
+    autowire: true
+  VeraTag\Bolt\Bootstrap\HostAdapter:
+    autowire: true
+  VeraTag\Bolt\Bootstrap\HostSetupService:
+    autowire: true
+  VeraTag\Bolt\Bootstrap\SiteOrigin:
+    autowire: true
+  VeraTag\Bolt\Console\MigrateCommand:
+    autowire: true
+  VeraTag\Bolt\Console\TickCommand:
+    autowire: true
+  VeraTag\Bolt\Frontend\DisclosureService:
+    autowire: true
+  VeraTag\Bolt\Frontend\FrontendResponseListener:
+    tags:
+      - { name: kernel.event_listener, event: kernel.response, method: onResponse, priority: -10 }
+  VeraTag\Bolt\Frontend\HtmlInjector:
+    autowire: true
+  VeraTag\Bolt\Frontend\LanguageSelector:
+    autowire: true
+  VeraTag\Bolt\Frontend\PageMatcher:
+    autowire: true
+  VeraTag\Bolt\Frontend\PlacementResolver:
+    autowire: true
+  VeraTag\Bolt\Http\AdminApiController:
+    public: true
+    tags: [controller.service_arguments]
+  VeraTag\Bolt\Http\AdminApiResponseListener:
+    tags:
+      - { name: kernel.event_listener, event: kernel.response, method: onResponse, priority: -10 }
+  VeraTag\Bolt\Http\AdminPageController:
+    public: true
+    tags: [controller.service_arguments]
+  VeraTag\Bolt\Http\AssetController:
+    public: true
+    tags: [controller.service_arguments]
+  VeraTag\Bolt\Http\JsonResponder:
+    autowire: true
+  VeraTag\Bolt\Http\PushController:
+    public: true
+    tags: [controller.service_arguments]
+  VeraTag\Bolt\Http\RenderScriptController:
+    public: true
+    tags: [controller.service_arguments]
+  VeraTag\Bolt\Http\VerificationController:
+    public: true
+    tags: [controller.service_arguments]
+  VeraTag\Bolt\Menu\BackendMenu:
+    tags:
+      - { name: bolt.extension_backend_menu }
+  VeraTag\Bolt\Persistence\ContentRepository:
+    autowire: true
+  VeraTag\Bolt\Persistence\DictionaryRepository:
+    autowire: true
+  VeraTag\Bolt\Persistence\IssueRepository:
+    autowire: true
+  VeraTag\Bolt\Persistence\MigrationRunner:
+    autowire: true
+  VeraTag\Bolt\Persistence\PushLogRepository:
+    autowire: true
+  VeraTag\Bolt\Persistence\RendererRepository:
+    autowire: true
+  VeraTag\Bolt\Persistence\SettingsRepository:
+    autowire: true
+  VeraTag\Bolt\Persistence\SnapshotRepository:
+    autowire: true
+  VeraTag\Bolt\Persistence\TransactionService:
+    autowire: true
+  VeraTag\Bolt\Persistence\WriterLock:
+    autowire: true
+  VeraTag\Bolt\Settings\SecretCipher:
+    autowire: true
+  VeraTag\Bolt\Settings\SettingsService:
+    autowire: true
+  VeraTag\Bolt\Sync\DictionaryGarbageCollector:
+    autowire: true
+  VeraTag\Bolt\Sync\DueJob:
+    autowire: true
+  VeraTag\Bolt\Sync\PullService:
+    autowire: true
+  VeraTag\Bolt\Sync\PushConfigurationService:
+    autowire: true
+  VeraTag\Bolt\Sync\PushService:
+    autowire: true
+  VeraTag\Bolt\Sync\RendererFileStore:
+    autowire: true
+  VeraTag\Bolt\Sync\RendererService:
+    autowire: true
+  VeraTag\Bolt\Sync\ResetService:
+    autowire: true
+  VeraTag\Bolt\Domain\JsonDecoder:
+    autowire: true
+  VeraTag\Bolt\Domain\JsonEncoder:
+    autowire: true
+  VeraTag\Bolt\Extension:
+    public: true

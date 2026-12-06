@@ -1,0 +1,14 @@
+{% extends '@bolt/_base/layout.html.twig' %}
+{% block title %}vera[tag]{% endblock %}
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ assetBase }}admin/veratag-admin-ui.css">
+{% endblock %}
+{% block main %}
+    <div id="veratag-admin-root"></div>
+    <script id="veratag-admin-config" type="application/json">{{ bootstrap|raw }}</script>
+{% endblock %}
+{% block javascripts %}
+    {{ parent() }}
+    <script type="module" src="{{ assetBase }}admin/veratag-admin-ui.js"></script>
+{% endblock %}

@@ -1,0 +1,49 @@
+{
+  "name": "kladero/veratag-boltcms-extension",
+  "description": "vera[tag] for Bolt CMS: synchronizes content disclosures and serves them on qualifying frontend pages.",
+  "type": "bolt-extension",
+  "license": "GPL-2.0-or-later",
+  "keywords": [
+    "bolt",
+    "extension",
+    "veratag",
+    "kladero",
+    "disclosure",
+    "transparency"
+  ],
+  "homepage": "https://vera-tag.com",
+  "authors": [
+    {
+      "name": "Kladero GmbH",
+      "homepage": "https://kladero.com",
+      "role": "Developer"
+    }
+  ],
+  "support": {
+    "issues": "https://github.com/kladero/veratag-boltcms-extension/issues",
+    "source": "https://github.com/kladero/veratag-boltcms-extension"
+  },
+  "require": {
+    "php": ">=8.4.0 <8.5.0",
+    "ext-json": "*",
+    "ext-sodium": "*",
+    "ext-pdo": "*",
+    "ext-mbstring": "*",
+    "bolt/core": "6.1.10",
+    "doctrine/dbal": "^4.0",
+    "symfony/framework-bundle": "^6.4",
+    "symfony/console": "^6.4",
+    "symfony/http-client": "^6.4",
+    "symfony/security-csrf": "^6.4",
+    "symfony/security-bundle": "^6.4",
+    "symfony/twig-bundle": "^6.4"
+  },
+  "autoload": {
+    "psr-4": {
+      "VeraTag\\Bolt\\": "src/"
+    }
+  },
+  "extra": {
+    "entrypoint": "VeraTag\\Bolt\\Extension"
+  }
+}
