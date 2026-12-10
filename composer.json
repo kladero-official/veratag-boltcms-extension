@@ -1,6 +1,6 @@
 {
   "name": "kladero/veratag-boltcms-extension",
-  "description": "vera[tag] for Bolt CMS: synchronizes content disclosures and serves them on qualifying frontend pages.",
+  "description": "Synchronizes AI content disclosures with the vera[tag] platform and serves language-aware disclosures on Bolt sites.",
   "type": "bolt-extension",
   "license": "GPL-2.0-or-later",
   "keywords": [
@@ -20,8 +20,8 @@
     }
   ],
   "support": {
-    "issues": "https://github.com/kladero/veratag-boltcms-extension/issues",
-    "source": "https://github.com/kladero/veratag-boltcms-extension"
+    "issues": "https://github.com/kladero-official/veratag-boltcms-extension/issues",
+    "source": "https://github.com/kladero-official/veratag-boltcms-extension"
   },
   "require": {
     "php": ">=8.4.0 <8.5.0",

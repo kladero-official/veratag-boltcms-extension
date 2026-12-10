@@ -105,7 +105,7 @@ php bin/console cache:clear
 
 `extensions:configure` copies the extension's routes and services into your project, and `veratag:migrate` creates its database tables.
 
-**Prefer a ZIP?** Download the release ZIP from the [GitHub releases page](https://github.com/kladero/veratag-boltcms-extension/releases), unpack it as `packages/veratag` in your project, register it as a Composer path repository, and require `kladero/veratag-boltcms-extension:*@dev`. Then run the same commands as above.
+**Prefer a ZIP?** Download the release ZIP from the [GitHub releases page](https://github.com/kladero-official/veratag-boltcms-extension/releases), unpack it as `packages/veratag` in your project, register it as a Composer path repository, and require `kladero/veratag-boltcms-extension:*@dev`. Then run the same commands as above.
 
 **Cloned or downloaded this GitHub source instead?** Composer can install the repository directly, because `composer.json` and the compiled admin UI are part of it. To create your own release ZIP, see [build from source](#build-from-source).
 
@@ -414,7 +414,7 @@ The admin UI includes a compatibility check against the vera[tag] backend. When 
 
 ## Contributing and reporting issues
 
-Source transparency is an important part of vera[tag]. You can inspect the implementation, reproduce the release build, and use this repository to discuss code-level issues or potential improvements. Please [open an issue](https://github.com/kladero/veratag-boltcms-extension/issues) for bug reports. See [`docs/CHANGELOG.md`](docs/CHANGELOG.md) for release notes.
+Source transparency is an important part of vera[tag]. You can inspect the implementation, reproduce the release build, and use this repository to discuss code-level issues or potential improvements. Please [open an issue](https://github.com/kladero-official/veratag-boltcms-extension/issues) for bug reports. See [`docs/CHANGELOG.md`](docs/CHANGELOG.md) for release notes.
 
 For a useful report, include your Bolt and PHP versions, the vera[tag] extension version, the affected backend page or feature, and steps to reproduce the problem. **Redact all credentials and personal data.**
 
